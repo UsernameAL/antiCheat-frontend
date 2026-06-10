@@ -3,7 +3,7 @@ services:
     image: h3ll0thre/anticheat-frontend:latest
     pull_policy: always
     ports:
-      - "5173:80"
+      - "80:80"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:

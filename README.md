@@ -67,7 +67,7 @@ docker compose up -d
 Open:
 
 ```text
-http://127.0.0.1:5173/
+http://YOUR_SERVER_PUBLIC_IP/
 ```
 
 The backend must already be reachable on host port `8080`. The Compose service uses:
@@ -82,6 +82,14 @@ To update to the newest published image:
 docker compose pull frontend
 docker compose up -d frontend
 ```
+
+Allow incoming HTTP traffic on the Ubuntu host and in the cloud provider firewall:
+
+```bash
+sudo ufw allow 80/tcp
+```
+
+The Docker deployment publishes only the frontend on port `80`. Local Vite development still uses `http://127.0.0.1:5173/`.
 
 ## Environment
 
