@@ -55,6 +55,34 @@ http://127.0.0.1:5173/
 
 The Vite dev server proxies `/api` and `/healthz` to the backend at `http://localhost:8080`, so the browser talks to the frontend origin while still using real backend data.
 
+## Docker Deployment
+
+The repository Compose file pulls the published frontend image from Docker Hub and proxies backend requests to port `8080` on the Docker host:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+Open:
+
+```text
+http://127.0.0.1:5173/
+```
+
+The backend must already be reachable on host port `8080`. The Compose service uses:
+
+```text
+h3ll0thre/anticheat-frontend:latest
+```
+
+To update to the newest published image:
+
+```bash
+docker compose pull frontend
+docker compose up -d frontend
+```
+
 ## Environment
 
 Default values are documented in `.env.example`:
